@@ -1,0 +1,23 @@
+# Never commit TAK certificates or keys
+*.p12
+*.pem
+*.key
+*.crt
+*.zip
+
+# Settings and state saved on the Squirrel
+default.cfg
+web-password.txt
+state.json
+baseline.json
+port-check.txt
+last-log.txt
+log-before-restart.txt
+captures/
+
+# Local test artifacts
+*.log
+*.pcap
+__pycache__/
+*.pyc
+.DS_Store

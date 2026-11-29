@@ -1,0 +1,25 @@
+name: release
+
+# Publishing a release (tag like v1.0.0) attaches SquirrelTAK-v<version>.zip: the payload and its README,
+# ready to copy into a switch folder on the Packet Squirrel (for example /root/payloads/switch1/).
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - name: Attach the payload zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          t="${{ github.event.release.tag_name }}"
+          cd payloads/library/general/SquirrelTAK && zip -r "$GITHUB_WORKSPACE/SquirrelTAK-$t.zip" payload README.md
+          gh release upload "$t" "$GITHUB_WORKSPACE/SquirrelTAK-$t.zip" --clobber
